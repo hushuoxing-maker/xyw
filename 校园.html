@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园风格企业文化墙设计提示词生成器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #8B6F47;
+      --primary-light: #A0926D;
+      --primary-dark: #6B5D47;
+      --accent: #4A7BA7;
+      --success: #7CB342;
+      --warning: #D4A574;
+      --danger: #C75B39;
+      --bg-dark: #F5F3F0;
+      --bg-card: #FEFDFB;
+      --bg-item: #FEF9F6;
+      --text-primary: #3A3A3A;
+      --text-secondary: #8B8B8B;
+      --border: rgba(139, 111, 71, 0.1);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "思源黑体", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #F5F3F0 0%, #FEF9F6 50%, #F5F3F0 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding: 20px 0 100px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(139, 111, 71, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      padding: 48px 20px 32px;
+    }
+
+    .header h1 {
+      font-size: clamp(24px, 6vw, 36px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #6B5D47;
+      letter-spacing: -0.5px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .header .feature-badge {
+      display: inline-block;
+      background: rgba(74, 123, 167, 0.1);
+      border: 1px solid rgba(74, 123, 167, 0.3);
+      color: #4A7BA7;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-section {
+      max-width: 920px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+    }
+
+    .input-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .input-wrap:hover {
+      border-color: rgba(139, 111, 71, 0.2);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-box,
+    .input-textarea {
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(245, 243, 240, 0.5);
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .input-box:focus,
+    .input-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(254, 253, 251, 1);
+      box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+    }
+
+    .input-textarea {
+      min-height: 120px;
+      resize: vertical;
+      max-height: 300px;
+      line-height: 1.6;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(139, 111, 71, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(139, 111, 71, 0.3);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(139, 111, 71, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(139, 111, 71, 0.3);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(139, 111, 71, 0.25);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(74, 74, 74, 0.3);
+      border-top-color: #3A3A3A;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 0 4px;
+    }
+
+    .result-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--primary);
+    }
+
+    .result-count {
+      background: rgba(74, 123, 167, 0.15);
+      border: 1px solid rgba(74, 123, 167, 0.3);
+      color: #4A7BA7;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .result-item {
+      background: var(--bg-item);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .result-item:hover {
+      border-color: rgba(139, 111, 71, 0.2);
+      background: rgba(254, 253, 251, 1);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 111, 71, 0.1);
+    }
+
+    .result-item:hover::before {
+      opacity: 1;
+    }
+
+    .result-number {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .result-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-primary);
+      word-break: break-word;
+      overflow-wrap: break-word;
+      min-height: 140px;
+      padding: 14px;
+      background: rgba(245, 243, 240, 0.3);
+      border-radius: 8px;
+      cursor: text;
+      user-select: text;
+      transition: all 0.3s;
+    }
+
+    .result-text:hover {
+      background: rgba(139, 111, 71, 0.05);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      justify-self: end;
+      margin-top: 8px;
+    }
+
+    .btn-copy,
+    .btn-delete {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(139, 111, 71, 0.3);
+      background: rgba(139, 111, 71, 0.1);
+      color: var(--primary);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: rgba(139, 111, 71, 0.2);
+      border-color: rgba(139, 111, 71, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-copy.copied {
+      background: rgba(124, 179, 66, 0.2);
+      color: #7CB342;
+      border-color: rgba(124, 179, 66, 0.4);
+    }
+
+    .btn-delete {
+      background: rgba(199, 91, 57, 0.1);
+      color: #C75B39;
+      border-color: rgba(199, 91, 57, 0.2);
+    }
+
+    .btn-delete:hover {
+      background: rgba(199, 91, 57, 0.2);
+      border-color: rgba(199, 91, 57, 0.4);
+    }
+
+    .batch-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-batch {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 111, 71, 0.3);
+      background: rgba(139, 111, 71, 0.1);
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-batch:hover {
+      background: rgba(139, 111, 71, 0.2);
+      border-color: rgba(139, 111, 71, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(139, 111, 71, 0.15);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-item);
+      color: var(--text-primary);
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(74, 123, 167, 0.3);
+      border-left: 3px solid #4A7BA7;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      animation: slideIn 0.3s ease-out;
+      z-index: 1000;
+      max-width: 400px;
+    }
+
+    .toast.error {
+      border-left-color: #C75B39;
+      border-color: rgba(199, 91, 57, 0.3);
+    }
+
+    .toast.warning {
+      border-left-color: var(--warning);
+      border-color: rgba(212, 165, 116, 0.3);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      to {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+    }
+
+    .toast.hide {
+      animation: slideOut 0.3s ease-out forwards;
+    }
+
+    #copyBuffer {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    @media (max-width: 640px) {
+      .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .toast {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <textarea id="copyBuffer"></textarea>
+
+  <div class="header">
+    <h1>📚 校园风格企业文化墙设计提示词生成器</h1>
+    <p class="subtitle">融合青春气息、书香氛围、学院传统与成长陪伴的温暖文化墙设计</p>
+    <div class="feature-badge">✓ 20组独特方案 | 专业级提示词</div>
+  </div>
+
+  <div class="input-section">
+    <div class="input-wrap">
+      <div class="input-group">
+        <div class="form-control">
+          <label class="form-label" for="industryInput">企业行业</label>
+          <input
+            id="industryInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：教育机构、学校、培训中心、青少年活动中心、校友会、教育科技公司"
+            maxlength="100"
+          />
+        </div>
+
+        <div class="form-control">
+          <label class="form-label" for="themeInput">文化墙主题</label>
+          <input
+            id="themeInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：青春成长、书香校园、励志教育、校园文化"
+            maxlength="100"
+          />
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label class="form-label" for="contentInput">内文内容</label>
+        <textarea
+          id="contentInput"
+          class="input-textarea"
+          placeholder="输入文化墙内容（使命、愿景、价值观、理念、口号等，将完整保留在提示词中）"
+          maxlength="500"
+        ></textarea>
+        <div class="char-count">
+          <span id="charCount">0</span> / 500 字符
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="generateBtn" class="btn btn-primary" onclick="app.generate()">
+          <span>✨</span> 生成20组提示词
+        </button>
+        <button id="clearBtn" class="btn btn-secondary" onclick="app.clear()" style="display:none;">
+          清除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div id="resultWrap"></div>
+  </div>
+
+  <script>
+    // ===== 校园风格企业文化墙设计配置（完整版） =====
+    const designConfigs = {
+      layoutStyles: [
+        "采用竖向分段布局，上方为校名与校徽，中部为校训与核心理念，下方为成就展示与励志内容，各板块通过柔和线条分隔",
+        "横向分左右布局，左侧展示校园文化与青春元素，右侧展示成长故事与励志格言",
+        "中心对称布局，校名与校徽居中突出，四周均衡分布理念与成就，强调视觉平衡的温暖感",
+        "分块式温暖布局，将内容分为多个独立版块，每块融合不同的教育主题",
+        "纵向递进式布局，内容从上到下逐级展开，展现成长发展的脉络",
+        "Z字形视线引导布局，按Z形阅读动线安排文字与图片，引导温暖的视觉流动",
+        "阶梯式上升布局，信息按阶梯形递进，象征学生的成长与进步",
+        "环形围绕布局，理念内容环绕中心标识，形成完整的教育理念体系",
+        "左右对开式布局，左侧为校园文化展示，右侧为成长励志说明",
+        "分层递进布局，信息按层级逐步深化，营造校园的温暖纵深感",
+        "对角线动态布局，内容沿对角线排列，增强视觉的流动与活力",
+        "网格式温暖布局，多个元素按温暖网格排列，强调秩序中的人文关怀",
+        "自由散点布局，内容自由散布，强调校园的随性与亲近感",
+        "条纹分割布局，用温暖纹样分割内容区域，营造校园的视觉节奏",
+        "双重框架布局，外框为校园气息，内框为具体内容，体现包容性",
+        "上下均衡布局，上半部为视觉展示，下半部为励志内容与活动指南",
+        "对称递进布局，左右对称展现内在品质，平衡与温暖的结合",
+        "多维融合布局，文化、教育、成长多维融合排列，展现校园的丰富性",
+        "分块叙述布局，每个版块为独立的校园故事，营造完整的叙述感",
+        "流线型布局，用柔和曲线组织内容，强调校园的温暖与连接"
+      ],
+
+      campusElements: [
+        "运用书籍、笔杆与文字元素，象征知识与学习的力量与文化传承",
+        "采用校园建筑与校园风景的图案，展现校园的美丽与温暖记忆",
+        "使用青少年形象与成长意象，强调青春活力与成长陪伴",
+        "融合灯塔与导航符号，表现教育的引领作用与方向指引",
+        "运用叶子与树木图案，象征成长、生命与教育的有机性",
+        "采用奖杯与荣誉符号，展现成就与卓越的追求",
+        "使用心形与关怀符号，强调教育的温暖与关怀精神",
+        "融合阶梯与上升图案，表现进步与超越的理念",
+        "运用日出与光线意象，象征希望与新的开始",
+        "采用运动与活动符号，展现青春与活力的校园生活",
+        "使用画笔与创意符号，强调艺术教育与创新精神",
+        "融合互联与连接符号，表现师生互动与社区融合",
+        "运用星星与梦想符号，象征理想与梦想的追求",
+        "采用地球与世界符号，展现国际化视野与全球格局",
+        "使用手与合作符号，强调团队精神与集体力量",
+        "融合火焰与热情符号，表现教育热情与投入精神",
+        "运用音符与艺术符号，展现多元教育与文化表达",
+        "采用芽苗与萌发符号，象征潜能与未来的无限可能",
+        "使用时钟与成长符号，强调时间价值与生命成长",
+        "融合彩虹与包容符号，表现多元包容的校园文化"
+      ],
+
+      colorPalettes: [
+        "采用米黄为主色，配合法蓝与原木色，展现温暖与书香的结合",
+        "以草绿为主调，搭配米黄与奶白，营造清新的青春氛围",
+        "运用砖红与奶白组合，展现温暖与柔和的校园气质",
+        "采用法蓝为基础，配合米黄与草绿，营造成熟稳重的气质",
+        "以原木色加灰白，展现自然温暖的校园感受",
+        "运用米黄加草绿，展现春天与青春的生机活力",
+        "采用砖红加奶白，营造温馨与包容的学习环境",
+        "以浅灰加米黄，展现柔和与温暖的相融",
+        "运用草绿加原木色，展现自然与成长的对话",
+        "采用法蓝加奶白，营造宁静而温和的氛围",
+        "以多色温暖搭配，展现校园的丰富与活力",
+        "运用米黄的深浅渐变，营造温暖的层次感",
+        "采用冷暖色的精致平衡，展现理性与温暖",
+        "以草绿加砖红，展现自然与人文的融合",
+        "运用原木色加米黄，营造书香与温度的统一",
+        "采用法蓝加灰白，展现专业与柔和的并存",
+        "以奶白为主的多色搭配，展现包容与温暖",
+        "运用砖红的多层次应用，展现成熟与活力",
+        "采用草绿加浅灰，营造宁静与青春的平衡",
+        "以温暖色系的整体协调，展现校园的凝聚力"
+      ],
+
+      materialsAndCrafts: [
+        "使用原木板作为主背景，展现自然与温暖的书香气质",
+        "采用软木板材料，强调亲肤与温暖的教育触感",
+        "运用毛毡板装饰，展现柔软与温馨的学习环境",
+        "使用环保乳胶漆，强调健康与可持续的教育理念",
+        "采用彩色烤漆玻璃，营造现代感与透光的美感",
+        "运用亚克力立体字，展现现代与清晰的视觉表现",
+        "使用UV打印技术，展现色彩鲜艳与细节精美",
+        "采用粉板漆墙面，强调互动与参与的教育方式",
+        "运用磁性书写墙，展现实用与创意的结合",
+        "使用布艺展板，营造柔和与包容的空间感",
+        "采用织布装饰元素，强调手工与温度的体现",
+        "运用石膏线与装饰框，展现古典与现代的融合",
+        "使用金属框架与线条，强调结构的清晰与美感",
+        "采用纸浆板材料，展现环保与自然的选择",
+        "运用复合装饰面板，展现多元材质的搭配",
+        "使用卡纸与装饰纸，强调工艺与细节的关怀",
+        "采用防火材料与美观性的统一，展现专业",
+        "运用可回收材料的创意运用，强调环保理念",
+        "使用多层次材料组合，展现校园的复杂美感",
+        "采用混合材料的有机组合，营造温暖与活力"
+      ],
+
+      lightingDesigns: [
+        "采用暖白光LED照明，营造温暖亲切的学习氛围",
+        "运用柔和的黄色灯光，展现校园的温度与关怀",
+        "使用线性LED灯条，勾勒校园元素的轮廓",
+        "采用隐藏式背光照明，增强内容的温暖感",
+        "运用可调节色温照明，展现不同场景的温暖",
+        "使用定向聚焦照明，突出励志内容的视觉焦点",
+        "采用多角度均匀照明，展现材质的温暖质感",
+        "运用漫射柔和光，营造舒适的学习体验",
+        "使用反射与吸光的对比，增加视觉的层次",
+        "采用低色温照明，强调温暖与亲切的氛围",
+        "运用局部聚焦加环境光，营造温暖的展示",
+        "使用轨道灯灵活照射，凸显校园元素",
+        "采用漫反射设计，避免刺眼创造舒适",
+        "运用侧光照射，强调材质的温暖肌理",
+        "使用无频闪LED，保护视觉健康",
+        "采用分层分区照明，展现内容的纵深",
+        "运用温暖点光源，营造学习的温馨感",
+        "使用背景灯加主体照明，形成完整表现",
+        "采用色温可变的照明，适应不同需求",
+        "运用自然光影模拟，增强温暖的真实感"
+      ],
+
+      typography: [
+        "校名采用温暖字体，占据视觉焦点，彰显校园的身份与气质",
+        "校训用励志字体强调，体现教育的理想与精神内核",
+        "标题与正文字号比例为6:2，层级关系明确而温暖",
+        "校名置于温暖框线内，强调身份与亲切感的统一",
+        "采用手写体或毛笔风格，强调书香与人文气息",
+        "标题加温暖色彩强调，提升视觉的励志感受",
+        "正文采用左对齐排版，营造舒适的阅读体验",
+        "关键信息用粗体与色彩突出，提升视觉冲击力",
+        "采用竖排或混排，强调传统书法的魅力",
+        "标题与副标题用不同粗细区分，强调层级",
+        "使用温暖的排版方式，营造亲近感与连接",
+        "采用分层式文字排列，信息逐步展开",
+        "标题加温暖线条强调，明确视觉焦点",
+        "正文行间距适中，约1.6倍字号，营造舒适",
+        "采用框形强调核心内容，增加视觉美感",
+        "励志格言用特殊字体强调，突出教育价值",
+        "校名与校训上下呼应，形成完整的视觉整体",
+        "采用数字与汉字混排，强调信息的清晰",
+        "文字配合温暖装饰，增加视觉的人文美感",
+        "标题用有温度的排版强调权威与亲切的平衡"
+      ]
+    };
+
+    // ===== 复制管理器 =====
+    const copyManager = {
+      async useClipboardAPI(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          console.warn('Clipboard API failed:', err);
+          return false;
+        }
+      },
+
+      useExecCommand(text) {
+        try {
+          const textarea = document.getElementById('copyBuffer');
+          textarea.value = text;
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const success = document.execCommand('copy');
+          textarea.value = '';
+          return success;
+        } catch (err) {
+          console.warn('ExecCommand failed:', err);
+          return false;
+        }
+      },
+
+      showManualCopy(text) {
+        const textarea = document.getElementById('copyBuffer');
+        textarea.value = text;
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(textarea);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        
+        return true;
+      },
+
+      async copy(text) {
+        const apiSuccess = await this.useClipboardAPI(text);
+        if (apiSuccess) {
+          return { success: true, method: 'clipboard-api' };
+        }
+
+        const execSuccess = this.useExecCommand(text);
+        if (execSuccess) {
+          return { success: true, method: 'exec-command' };
+        }
+
+        this.showManualCopy(text);
+        return { success: false, method: 'manual', needsHelp: true };
+      }
+    };
+
+    // ===== 应用主程序 =====
+    const app = {
+      prompts: [],
+
+      validate() {
+        const industry = this.trim('industryInput');
+        const theme = this.trim('themeInput');
+        const content = this.trim('contentInput');
+
+        if (!industry) {
+          this.toast('请输入企业行业', 'error');
+          return false;
+        }
+        if (!theme) {
+          this.toast('请输入文化墙主题', 'error');
+          return false;
+        }
+        if (!content) {
+          this.toast('请输入内文内容', 'error');
+          return false;
+        }
+        return true;
+      },
+
+      generate() {
+        if (!this.validate()) return;
+
+        const btn = document.getElementById('generateBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> 生成中...';
+
+        setTimeout(() => {
+          const industry = this.trim('industryInput');
+          const theme = this.trim('themeInput');
+          const content = this.trim('contentInput');
+
+          this.prompts = this.buildPrompts(industry, theme, content);
+          this.render();
+
+          btn.disabled = false;
+          btn.innerHTML = '<span>✨</span> 生成20组提示词';
+          document.getElementById('clearBtn').style.display = 'inline-flex';
+
+          this.toast('✓ 已成功生成20组专业级提示词');
+        }, 400);
+      },
+
+      buildPrompts(industry, theme, content) {
+        const prompts = [];
+
+        for (let i = 0; i < 20; i++) {
+          const layout = designConfigs.layoutStyles[i % designConfigs.layoutStyles.length];
+          const elements = designConfigs.campusElements[i % designConfigs.campusElements.length];
+          const color = designConfigs.colorPalettes[i % designConfigs.colorPalettes.length];
+          const materials = designConfigs.materialsAndCrafts[i % designConfigs.materialsAndCrafts.length];
+          const lighting = designConfigs.lightingDesigns[i % designConfigs.lightingDesigns.length];
+          const typography = designConfigs.typography[i % designConfigs.typography.length];
+
+          const prompt = `学校大厅、教学楼走廊或校园文化角等温暖展示空间中，${industry}的${theme}校园风格企业文化墙，${layout}。${elements}。色彩采用${color}。${materials}。灯光设计：${lighting}。文字排版与视觉层级设计：${typography}。内文内容为：${content}。整体设计强调青春气息、书香氛围、学院传统与成长陪伴的完美融合，融合温暖励志的视觉表现，展现机构的教育理念与成长关怀。方正规则的平面墙体，位于真实温暖的校园商业空间的视觉中心。正视角拍摄，镜头与文化墙保持垂直，整面文化墙完整出现在画面中，比例端正。所有文字为清晰可读的简体中文，内容真实可落地施工。文化墙正面完全展示。`;
+
+          prompts.push(prompt);
+        }
+
+        return prompts;
+      },
+
+      render() {
+        const wrap = document.getElementById('resultWrap');
+        wrap.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'result-header';
+        header.innerHTML = `
+          <div class="result-title">
+            📋 生成结果
+            <span class="result-count">${this.prompts.length} 组提示词</span>
+          </div>
+        `;
+        wrap.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'result-grid';
+
+        this.prompts.forEach((prompt, idx) => {
+          const item = document.createElement('div');
+          item.className = 'result-item';
+          item.dataset.index = idx;
+
+          item.innerHTML = `
+            <div class="result-number">
+              提示词 ${idx + 1}
+            </div>
+            <div class="result-text">${this.escape(prompt)}</div>
+            <div class="result-actions">
+              <button class="btn-copy" onclick="app.copySingle(${idx})">复制</button>
+              <button class="btn-delete" onclick="app.delete(${idx})">删除</button>
+            </div>
+          `;
+
+          grid.appendChild(item);
+        });
+
+        wrap.appendChild(grid);
+
+        const batch = document.createElement('div');
+        batch.className = 'batch-actions';
+        batch.innerHTML = `
+          <button class="btn-batch" onclick="app.copyAll()">复制全部20组</button>
+          <button class="btn-batch" onclick="app.exportTxt()">导出为文本</button>
+          <button class="btn-batch" onclick="app.clearResults()">清空结果</button>
+        `;
+        wrap.appendChild(batch);
+      },
+
+      async copySingle(idx) {
+        const btns = document.querySelectorAll('.btn-copy');
+        const btn = btns[idx];
+        btn.disabled = true;
+        
+        const result = await copyManager.copy(this.prompts[idx]);
+        
+        if (result.success) {
+          btn.classList.add('copied');
+          btn.textContent = '已复制';
+          this.toast('✓ 复制成功');
+          
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = '复制';
+            btn.disabled = false;
+          }, 2000);
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制', 'warning');
+          btn.innerHTML = '已选中';
+          btn.disabled = false;
+          
+          setTimeout(() => {
+            btn.innerHTML = '复制';
+          }, 3000);
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+          btn.disabled = false;
+        }
+      },
+
+      async copyAll() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}`).join('\n\n');
+        const result = await copyManager.copy(text);
+        
+        if (result.success) {
+          this.toast('✓ 已复制全部20组提示词');
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制全部', 'warning');
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+        }
+      },
+
+      exportTxt() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}\n`).join('\n');
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `校园风格企业文化墙提示词_${Date.now()}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        this.toast('✓ 文件已下载');
+      },
+
+      delete(idx) {
+        this.prompts.splice(idx, 1);
+        this.render();
+        this.toast('已删除该提示词');
+      },
+
+      clearResults() {
+        if (confirm('确认要清空所有结果吗？')) {
+          this.prompts = [];
+          document.getElementById('resultWrap').innerHTML = '';
+          this.toast('已清空所有结果');
+        }
+      },
+
+      clear() {
+        document.getElementById('industryInput').value = '';
+        document.getElementById('themeInput').value = '';
+        document.getElementById('contentInput').value = '';
+        document.getElementById('charCount').textContent = '0';
+        document.getElementById('clearBtn').style.display = 'none';
+        this.prompts = [];
+        document.getElementById('resultWrap').innerHTML = '';
+      },
+
+      trim(id) {
+        return document.getElementById(id).value.trim().replace(/\s+/g, ' ');
+      },
+
+      escape(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      },
+
+      toast(msg, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type === 'error' ? 'error' : type === 'warning' ? 'warning' : ''}`;
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('hide');
+          setTimeout(() => document.body.removeChild(toast), 300);
+        }, 3000);
+      }
+    };
+
+    document.getElementById('contentInput').addEventListener('input', (e) => {
+      document.getElementById('charCount').textContent = e.target.value.length;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') app.generate();
+    });
+  </script>
+</body>
+</html>
